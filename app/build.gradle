@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'com.aboulmicho.fakker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.aboulmicho.fakker'
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "0.1.${runNumber}"
+    }
+
+    signingConfigs {
+        test {
+            storeFile file('aboulmicho.keystore')
+            storePassword 'aboulmicho'
+            keyAlias 'aboulmicho'
+            keyPassword 'aboulmicho'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.test
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
